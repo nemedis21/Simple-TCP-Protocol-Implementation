@@ -1,58 +1,31 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/CLBdCtSN)
-# Networking Technologies and Management Systems II
-### Simple TCP Messaging Protocol — Programming Project
-### Programming Project (WS 2025/26)
+# Simple TCP Protocol Implementation (Python Sockets)
 
-Project Overview
+## 🌐 Project Overview
+This project involves the development of a reliable messaging protocol at the application layer, simulating the core functionalities of **TCP (Transmission Control Protocol)** using Python Sockets. It was developed to demonstrate a deep understanding of reliable data transmission over unreliable networks.
 
-This project implements a simplified version of TCP at the application layer using Python sockets.
-Students must complete the minimal functionality of a TCP-like protocol by extending:
+## 🛠 Technical Features
+The protocol successfully implements the following networking milestones:
 
-- server.py
-- client.py
+- **TCP Three-Way Handshake:** Established a robust connection sequence (SYN -> SYN-ACK -> ACK) with precise sequence and acknowledgment number handling.
+- **Reliable Data Transmission (Stop-and-Wait ARQ):** Engineered a reliable data flow mechanism where each data packet requires a server-side acknowledgment before the next is transmitted.
+- **TCP Four-Way Teardown:** Implemented a graceful connection closure (FIN -> ACK -> FIN -> ACK) to ensure all resources are released correctly.
+- **Automated Logging & Verification:** Every transaction is logged in a standardized JSON format, facilitating real-time monitoring of packet headers and timestamps.
 
-## The goal is to demonstrate understanding of:
+## 🧪 Quality Assurance & CI/CD
+This project follows professional software development standards:
+- **Automated Testing:** Verified via **Pytest** to ensure protocol accuracy and sequence number logic.
+- **CI/CD Integration:** Utilizes **GitHub Actions** to automatically run test suites on every commit, ensuring a stable and verified codebase.
 
-1. TCP three-way handshake (10 points)
-   - Client → Server: SYN, seq=x
-   - Server → Client: SYN-ACK, seq=y, ack=x+1
-   - Client → Server: ACK, seq=x+1, ack=y+1
+## 📁 Project Structure
+- `client.py` / `server.py`: Core protocol implementation.
+- `common.py`: Shared logging and formatting utilities.
+- `.github/workflows/`: CI/CD pipeline configuration for automated protocol validation.
+- `test.py`: Comprehensive test suite for handshake and teardown verification.
 
-2. Reliable data transmission using Stop-and-Wait ARQ (10 points)
+## 💻 Tech Stack
+- **Language:** Python
+- **Libraries:** Sockets, JSON, Time
+- **Testing:** Pytest, GitHub Actions
 
-   Client sends a list of data strings sequentially: e.g., ["Hello!", "IMC Server!", "Pleased to visit the server!", "See you next time!"]
-   - Client → Server: Data
-   - Server → Client: ACK
-
-3. TCP four-way teardown (10 points)
-   -  Client → Server: FIN
-   -  Server → Client: ACK
-   -  Server → Client: FIN
-   -  Client → Server: ACK
-
-4. Correct sequence number (seq) and acknowledgement number (ack) handling (10 points)
-
-All transmitted messages are logged into JSON files and automatically validated by GitHub Actions + pytest.
-
-
-📁 File Structure
-project/
-  - │── client.py
-  - │── server.py
-  - │── common.py        # logfile formate
-  - │── test.py          # Instructor-provided automated tests
-  - │── tcp_log_S.json   # Server logs
-  - │── tcp_log_C.json   # Client logs
-  - │── .github/workflows/tcp-test.yml
-  - │── README.md
-
-
-🗂 Logging Format (given in common.py)
-
-Every message must be logged as a JSON line,
-flags: "SYN", "SYN-ACK", "ACK", "DATA", "FIN".
-
-e.g.:
-{"from": "Client", "to": "Server", "seq": 107, "ack": 201, "flags": "DATA", "timestamp": 1763736650.633416}
-
-Note: don't change test.py and test.yml
+---
+*Developed as part of the Networking Technologies & Management Systems module at IMC University of Applied Sciences Krems.*
